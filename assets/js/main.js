@@ -132,24 +132,59 @@
     chips: [{ wrapId: 'glossaryChips', attr: 'cat' }]
   });
 
+  initTableFilter({
+    tableId: 'ddlTable',
+    searchId: 'ddlSearch',
+    countId: 'ddlCount',
+    emptyId: 'ddlEmpty',
+    unit: '个会议',
+    chips: [
+      { wrapId: 'ddlDirChips', attr: 'dir' },
+      { wrapId: 'ddlLvChips', attr: 'lv' }
+    ]
+  });
+
   // 截稿估算工具：按历年规律推算下一次投稿窗口
   var select = document.getElementById('ddlSelect');
   var out = document.getElementById('ddlResult');
   if (select && out) {
+    var LV_LABEL = { A: 'CCF-A', B: 'CCF-B', C: 'CCF-C', none: '未列入目录' };
+    var LV_CLASS = { A: 'lv-a', B: 'lv-b', C: 'lv-c', none: 'lv-none' };
+    var DIR_LABEL = {
+      ml: '机器学习', cv: '计算机视觉', nlp: '自然语言处理',
+      dm: '数据挖掘检索', robot: '机器人', speech: '语音音频',
+      sec: '网络与信息安全', mm: '多媒体与图形', hci: '人机交互', se: '软件工程'
+    };
+    var card = function (label, value) {
+      return '<div class="ddl-cell"><span class="ddl-label">' + label +
+        '</span><span class="ddl-value">' + value + '</span></div>';
+    };
     var render = function () {
       var opt = select.options[select.selectedIndex];
       var month = parseInt(opt.getAttribute('data-month'), 10);
-      if (!month) return;
+      if (!month) {
+        out.innerHTML = '<p class="ddl-placeholder">从上方选择一个会议，查看投稿窗口与准备时间。</p>';
+        return;
+      }
       var now = new Date();
       var target = new Date(now.getFullYear(), month - 1, 15);
       if (target.getTime() - now.getTime() < 0) {
         target = new Date(now.getFullYear() + 1, month - 1, 15);
       }
       var days = Math.ceil((target.getTime() - now.getTime()) / 86400000);
+      var lv = opt.getAttribute('data-lv') || 'none';
+      var dir = DIR_LABEL[opt.getAttribute('data-dir')] || '综合方向';
+      var name = opt.textContent;
       out.innerHTML =
-        '按历年规律估算，下一次投稿窗口约在 <strong>' +
-        target.getFullYear() + ' 年 ' + month + ' 月</strong>，距今约 <strong>' +
-        days + ' 天</strong>。此为估算值，仅用于排期参考。';
+        '<div class="ddl-head"><strong>' + name + '</strong>' +
+        '<span class="lv ' + LV_CLASS[lv] + '">' + LV_LABEL[lv] + '</span>' +
+        '<span class="ddl-dir">' + dir + '</span></div>' +
+        '<div class="ddl-grid">' +
+        card('下次投稿窗口', target.getFullYear() + ' 年 ' + month + ' 月') +
+        card('距今约', '<strong>' + days + '</strong> 天') +
+        card('摘要建议完成', '窗口前约 2 周') +
+        '</div>' +
+        '<p class="ddl-note">按历年月份规律估算，仅用于排期参考。具体日期每年浮动，务必以当届 Call for Papers 为准。</p>';
     };
     select.addEventListener('change', render);
     render();

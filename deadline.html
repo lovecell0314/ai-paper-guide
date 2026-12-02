@@ -62,36 +62,38 @@
     <div class="container">
       <div class="section-head">
         <h2><span class="sec-num">01</span>投稿窗口估算</h2>
-        <p>选择目标会议，按历年规律估算下一次投稿窗口的位置，用来倒推实验与写作的时间安排。</p>
+        <p>选择目标会议，按历年规律估算下一次投稿窗口、剩余准备时间与摘要节点，用来倒推实验与写作安排。</p>
       </div>
 
       <div class="tool">
         <select id="ddlSelect" aria-label="选择会议">
           <option value="none" data-month="0">请选择会议</option>
           <optgroup label="1 月">
-            <option data-month="1">ACL</option>
-            <option data-month="1">IJCAI</option>
-            <option data-month="1">ICML</option>
-            <option data-month="1">AISTATS</option>
+            <option data-month="1" data-lv="A" data-dir="nlp">ACL</option>
+            <option data-month="1" data-lv="A" data-dir="ml">IJCAI</option>
+            <option data-month="1" data-lv="A" data-dir="ml">ICML</option>
+            <option data-month="1" data-lv="C" data-dir="ml">AISTATS</option>
           </optgroup>
           <optgroup label="2–3 月">
-            <option data-month="2">KDD</option>
-            <option data-month="2">COLT</option>
-            <option data-month="3">ECCV（偶数年）</option>
-            <option data-month="3">ICCV（奇数年）</option>
+            <option data-month="2" data-lv="A" data-dir="dm">KDD</option>
+            <option data-month="2" data-lv="B" data-dir="ml">COLT</option>
+            <option data-month="3" data-lv="B" data-dir="cv">ECCV（偶数年）</option>
+            <option data-month="3" data-lv="A" data-dir="cv">ICCV（奇数年）</option>
           </optgroup>
           <optgroup label="5 月">
-            <option data-month="5">NeurIPS</option>
-            <option data-month="5">EMNLP</option>
+            <option data-month="5" data-lv="A" data-dir="ml">NeurIPS</option>
+            <option data-month="5" data-lv="B" data-dir="nlp">EMNLP</option>
           </optgroup>
           <optgroup label="下半年">
-            <option data-month="8">AAAI</option>
-            <option data-month="9">ICLR</option>
-            <option data-month="11">CVPR</option>
+            <option data-month="8" data-lv="A" data-dir="ml">AAAI</option>
+            <option data-month="9" data-lv="none" data-dir="ml">ICLR</option>
+            <option data-month="11" data-lv="A" data-dir="cv">CVPR</option>
           </optgroup>
         </select>
-        <span class="tool-out" id="ddlResult"></span>
+        <span class="tool-hint">等级依据 CCF 目录第七版，以官方最新发布为准</span>
       </div>
+
+      <div class="ddl-card" id="ddlResult" aria-live="polite"></div>
     </div>
   </section>
 
@@ -99,31 +101,60 @@
     <div class="container">
       <div class="section-head">
         <h2><span class="sec-num">02</span>全年投稿日历</h2>
-        <p>按全投稿月份排列。表中「投稿窗口」指全文截止的通常月份，摘要注册一般早 1–2 周。</p>
+        <p>按投稿月份排列。「投稿窗口」指全文截止的通常月份，摘要注册一般早 1–2 周。可按方向与 CCF 等级筛选。</p>
+      </div>
+
+      <div class="filters">
+        <div class="filter-row">
+          <span class="filter-label">方向</span>
+          <div class="chips" id="ddlDirChips">
+            <button type="button" class="chip is-active" data-dir="all">全部</button>
+            <button type="button" class="chip" data-dir="ml">机器学习</button>
+            <button type="button" class="chip" data-dir="cv">计算机视觉</button>
+            <button type="button" class="chip" data-dir="nlp">自然语言处理</button>
+            <button type="button" class="chip" data-dir="dm">数据挖掘检索</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">等级</span>
+          <div class="chips" id="ddlLvChips">
+            <button type="button" class="chip is-active" data-lv="all">全部</button>
+            <button type="button" class="chip" data-lv="A">CCF-A</button>
+            <button type="button" class="chip" data-lv="B">CCF-B</button>
+            <button type="button" class="chip" data-lv="C">CCF-C</button>
+            <button type="button" class="chip" data-lv="none">未列入</button>
+          </div>
+        </div>
+        <div class="filter-row filter-row-search">
+          <input type="search" id="ddlSearch" placeholder="搜索会议名或关键词，如 NeurIPS、视觉" aria-label="搜索会议">
+          <span class="filter-count" id="ddlCount"></span>
+        </div>
       </div>
 
       <div class="table-wrap">
-        <table class="rank">
+        <table class="rank" id="ddlTable">
           <thead>
-            <tr><th>投稿窗口</th><th>会议</th><th>方向</th><th>通常召开</th><th>说明</th></tr>
+            <tr><th>投稿窗口</th><th>会议</th><th>方向</th><th>等级</th><th>通常召开</th><th>说明</th></tr>
           </thead>
           <tbody>
-            <tr><td>1 月上旬</td><td><strong>ACL</strong></td><td>自然语言处理</td><td>同年 7 月</td><td>NLP 主会场，此后 EMNLP 是下一个窗口</td></tr>
-            <tr><td>1 月中下旬</td><td><strong>IJCAI</strong></td><td>AI 综合</td><td>同年 8 月</td><td>与 AAAI 并列的两大综合会议</td></tr>
-            <tr><td>1 月下旬</td><td><strong>ICML</strong></td><td>机器学习</td><td>同年 7 月</td><td>机器学习旗舰会议，投稿量大</td></tr>
-            <tr><td>1 月底</td><td><strong>AISTATS</strong></td><td>统计机器学习</td><td>同年 5 月</td><td>偏统计与贝叶斯方法</td></tr>
-            <tr><td>2 月上旬</td><td><strong>KDD</strong></td><td>数据挖掘</td><td>同年 8 月</td><td>分多个 track，不同轮次时间不一</td></tr>
-            <tr><td>2 月上旬</td><td><strong>COLT</strong></td><td>学习理论</td><td>同年 7 月</td><td>偏数学证明与泛化界</td></tr>
-            <tr><td>2 月底–3 月初</td><td><strong>ECCV</strong></td><td>计算机视觉</td><td>同年 9–10 月</td><td>偶数年举办，与 ICCV 隔年交替</td></tr>
-            <tr><td>3 月</td><td><strong>ICCV</strong></td><td>计算机视觉</td><td>同年 10 月</td><td>奇数年举办，录取标准严格</td></tr>
-            <tr><td>5 月中下旬</td><td><strong>NeurIPS</strong></td><td>机器学习</td><td>同年 12 月</td><td>投稿规模常年居前，需预留 rebuttal 时间</td></tr>
-            <tr><td>5 月下旬</td><td><strong>EMNLP</strong></td><td>自然语言处理</td><td>同年 10–11 月</td><td>ACL 之外的主要出口</td></tr>
-            <tr><td>7 月底–8 月初</td><td><strong>AAAI</strong></td><td>AI 综合</td><td>次年 2 月</td><td>收稿范围最广，适合跨学科工作</td></tr>
-            <tr><td>9 月下旬</td><td><strong>ICLR</strong></td><td>深度学习</td><td>次年 4–5 月</td><td>OpenReview 公开评审，需注意披露要求</td></tr>
-            <tr><td>11 月中旬</td><td><strong>CVPR</strong></td><td>计算机视觉</td><td>次年 6 月</td><td>视觉方向投稿量最大的顶级会议</td></tr>
+            <tr data-dir="nlp" data-lv="A"><td>1 月上旬</td><td><strong>ACL</strong></td><td>自然语言处理</td><td><span class="lv lv-a">A</span></td><td>同年 7 月</td><td>NLP 主会场，此后 EMNLP 是下一个窗口</td></tr>
+            <tr data-dir="ml" data-lv="A"><td>1 月中下旬</td><td><strong>IJCAI</strong></td><td>AI 综合</td><td><span class="lv lv-a">A</span></td><td>同年 8 月</td><td>与 AAAI 并列的两大综合会议</td></tr>
+            <tr data-dir="ml" data-lv="A"><td>1 月下旬</td><td><strong>ICML</strong></td><td>机器学习</td><td><span class="lv lv-a">A</span></td><td>同年 7 月</td><td>机器学习旗舰会议，投稿量大</td></tr>
+            <tr data-dir="ml" data-lv="C"><td>1 月底</td><td><strong>AISTATS</strong></td><td>统计机器学习</td><td><span class="lv lv-c">C</span></td><td>同年 5 月</td><td>偏统计与贝叶斯方法</td></tr>
+            <tr data-dir="dm" data-lv="A"><td>2 月上旬</td><td><strong>KDD</strong></td><td>数据挖掘</td><td><span class="lv lv-a">A</span></td><td>同年 8 月</td><td>分多个 track，不同轮次时间不一</td></tr>
+            <tr data-dir="ml" data-lv="B"><td>2 月上旬</td><td><strong>COLT</strong></td><td>学习理论</td><td><span class="lv lv-b">B</span></td><td>同年 7 月</td><td>偏数学证明与泛化界</td></tr>
+            <tr data-dir="cv" data-lv="B"><td>2 月底–3 月初</td><td><strong>ECCV</strong></td><td>计算机视觉</td><td><span class="lv lv-b">B</span></td><td>同年 9–10 月</td><td>偶数年举办，与 ICCV 隔年交替</td></tr>
+            <tr data-dir="cv" data-lv="A"><td>3 月</td><td><strong>ICCV</strong></td><td>计算机视觉</td><td><span class="lv lv-a">A</span></td><td>同年 10 月</td><td>奇数年举办，录取标准严格</td></tr>
+            <tr data-dir="ml" data-lv="A"><td>5 月中下旬</td><td><strong>NeurIPS</strong></td><td>机器学习</td><td><span class="lv lv-a">A</span></td><td>同年 12 月</td><td>投稿规模常年居前，需预留 rebuttal 时间</td></tr>
+            <tr data-dir="nlp" data-lv="B"><td>5 月下旬</td><td><strong>EMNLP</strong></td><td>自然语言处理</td><td><span class="lv lv-b">B</span></td><td>同年 10–11 月</td><td>ACL 之外的主要出口</td></tr>
+            <tr data-dir="ml" data-lv="A"><td>7 月底–8 月初</td><td><strong>AAAI</strong></td><td>AI 综合</td><td><span class="lv lv-a">A</span></td><td>次年 2 月</td><td>收稿范围最广，适合跨学科工作</td></tr>
+            <tr data-dir="ml" data-lv="none"><td>9 月下旬</td><td><strong>ICLR</strong></td><td>深度学习</td><td><span class="lv lv-none">未列入</span></td><td>次年 4–5 月</td><td>OpenReview 公开评审，需注意披露要求</td></tr>
+            <tr data-dir="cv" data-lv="A"><td>11 月中旬</td><td><strong>CVPR</strong></td><td>计算机视觉</td><td><span class="lv lv-a">A</span></td><td>次年 6 月</td><td>视觉方向投稿量最大的顶级会议</td></tr>
           </tbody>
         </table>
       </div>
+
+      <div class="empty-state" id="ddlEmpty" hidden>没有符合条件的会议，试试放宽筛选条件。</div>
 
       <div class="callout callout-info">
         <strong>关于隔年交替：</strong>ECCV 与 ICCV 在视觉方向上轮流成为年度主场，
