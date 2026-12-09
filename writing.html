@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>论文写作与排版 · AI 学术文献指南</title>
+<title>论文写作与排版 · AI 论文与投稿指南</title>
 <meta name="description" content="人工智能方向学术论文的写作要点：IMRaD 结构、标题摘要写法、引言漏斗结构、图表与数据呈现规范、常见语言问题与 LaTeX 写作流程。">
 <meta name="author" content="赖七 · 佛山大学 软件工程">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -11,25 +11,27 @@
 </head>
 <body>
 
+<a class="skip-link" href="#top">跳到正文</a>
 <header class="header" id="header">
   <div class="container header-inner">
     <a class="logo" href="index.html">
       <img src="assets/img/favicon.svg" alt="" width="28" height="28">
-      <span>AI 学术文献指南</span>
+      <span>AI 论文与投稿指南</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-controls="nav" aria-label="打开菜单" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
 
     <nav class="nav" id="nav">
       <a href="index.html">返回首页</a>
-      <a href="writing.html" class="is-current">论文写作</a>
+      <a href="writing.html" class="is-current" aria-current="page">论文写作</a>
       <a href="submit.html">投稿与返修</a>
       <a href="search.html">检索实操</a>
       <a href="ethics.html">学术规范</a>
       <a href="glossary.html">术语</a>
       <a href="deadline.html">截稿时间线</a>
+      <button type="button" class="nav-search" data-open-search hidden>站内查找 <kbd>Ctrl K</kbd></button>
     </nav>
   </div>
 </header>
@@ -293,7 +295,7 @@
     <div class="footer-brand">
       <a class="logo" href="index.html">
         <img src="assets/img/favicon.svg" alt="" width="24" height="24">
-        <span>AI 学术文献指南</span>
+        <span>AI 论文与投稿指南</span>
       </a>
       <p>系统整理人工智能领域的学术评价体系、期刊与会议分级，以及文献检索与阅读方法，数据以官方发布为准。</p>
     </div>
@@ -323,6 +325,7 @@
   </div>
 </footer>
 
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

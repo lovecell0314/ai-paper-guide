@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>页面不存在 · AI 文献与论文指南</title>
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/style.css">
+<title>页面不存在 · AI 论文与投稿指南</title>
+<link rel="icon" type="image/svg+xml" href="/ai-paper-guide/assets/img/favicon.svg">
+<link rel="stylesheet" href="/ai-paper-guide/assets/css/style.css">
 <style>
   .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 80px 24px; }
   .nf h1 { font-size: 56px; color: var(--brand); letter-spacing: -1px; }
@@ -17,8 +17,18 @@
   <div>
     <h1>404</h1>
     <p>这个页面不存在，或者已经被移动了。</p>
-    <a class="btn" href="/">回到首页</a>
+    <a class="btn" href="/ai-paper-guide/">回到首页</a>
   </div>
 </div>
+<script>
+  const projectBase = '/ai-paper-guide/';
+  const isProject = location.hostname === 'lovecell0314.github.io' || location.pathname.startsWith(projectBase);
+  if (!isProject || location.protocol === 'file:') {
+    const base = location.protocol === 'file:' ? './' : '/';
+    document.querySelector('a.btn').href = base === './' ? './index.html' : base;
+    document.querySelector('link[rel="stylesheet"]').href = base + 'assets/css/style.css';
+    document.querySelector('link[rel="icon"]').href = base + 'assets/img/favicon.svg';
+  }
+</script>
 </body>
 </html>

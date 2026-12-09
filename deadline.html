@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>截稿时间线 · AI 学术文献指南</title>
-<meta name="description" content="人工智能方向主要会议的投稿月份、截稿到录用的各环节周期、AoE 时区换算，以及用于排期的估算工具与常见避坑点。">
+<title>截稿时间线 · AI 论文与投稿指南</title>
+<meta name="description" content="可筛选的 AI 会议投稿日历，提供官方征稿来源、北京时间、会议收藏和个人日历导出。">
 <meta name="author" content="赖七 · 佛山大学 软件工程">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
+<a class="skip-link" href="#top">跳到正文</a>
 <header class="header" id="header">
   <div class="container header-inner">
     <a class="logo" href="index.html">
       <img src="assets/img/favicon.svg" alt="" width="28" height="28">
-      <span>AI 学术文献指南</span>
+      <span>AI 论文与投稿指南</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-controls="nav" aria-label="打开菜单" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
 
@@ -29,7 +30,8 @@
       <a href="search.html">检索实操</a>
       <a href="ethics.html">学术规范</a>
       <a href="glossary.html">术语</a>
-      <a href="deadline.html" class="is-current">截稿时间线</a>
+      <a href="deadline.html" class="is-current" aria-current="page">截稿时间线</a>
+      <button type="button" class="nav-search" data-open-search hidden>站内查找 <kbd>Ctrl K</kbd></button>
     </nav>
   </div>
 </header>
@@ -40,126 +42,55 @@
     <div class="container">
       <p class="page-kicker">参考 02</p>
       <h1>截稿时间线</h1>
-      <p class="lead">
-        主要 AI 会议通常落在哪个月投稿、从截稿到录用的周期多长，
-        以及每年都会有人踩的几个时间相关的坑。
-      </p>
+      <p class="lead">按会议、方向和状态查找投稿节点。展开查看官方时间、北京时间与征稿来源，可收藏并导入个人日历。</p>
     </div>
   </section>
 
-  <section class="section" id="disclaimer">
+  <section class="section" id="calendar">
     <div class="container">
-      <div class="callout callout-warn">
-        <strong>请先看这段说明。</strong>
-        下表与估算工具依据近几年的公开投稿时间整理，用于<strong>提前排期</strong>参考。
-        实际截稿日每年都会浮动，部分会议还会提前宣布延期。<strong>最终以会议官网公布的 Call for Papers 为准</strong>，
-        投稿前务必确认摘要注册与全文截止两个时间点。
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="estimator">
-    <div class="container">
+      <span id="disclaimer"></span><span id="estimator"></span>
       <div class="section-head">
-        <h2><span class="sec-num">01</span>投稿窗口估算</h2>
-        <p>选择目标会议，按历年规律估算下一次投稿窗口、剩余准备时间与摘要节点，用来倒推实验与写作安排。</p>
+        <h2>会议投稿日历</h2>
+        <p>仅显示已核对的官方节点。尚无本页可核对日期的届次标为待确认，已截止的节点可在历史记录中查看。收藏保存在当前浏览器。</p>
       </div>
-
-      <div class="tool">
-        <select id="ddlSelect" aria-label="选择会议">
-          <option value="none" data-month="0">请选择会议</option>
-          <optgroup label="1 月">
-            <option data-month="1" data-lv="A" data-dir="nlp">ACL</option>
-            <option data-month="1" data-lv="A" data-dir="ml">IJCAI</option>
-            <option data-month="1" data-lv="A" data-dir="ml">ICML</option>
-            <option data-month="1" data-lv="C" data-dir="ml">AISTATS</option>
-          </optgroup>
-          <optgroup label="2–3 月">
-            <option data-month="2" data-lv="A" data-dir="dm">KDD</option>
-            <option data-month="2" data-lv="B" data-dir="ml">COLT</option>
-            <option data-month="3" data-lv="B" data-dir="cv">ECCV（偶数年）</option>
-            <option data-month="3" data-lv="A" data-dir="cv">ICCV（奇数年）</option>
-          </optgroup>
-          <optgroup label="5 月">
-            <option data-month="5" data-lv="A" data-dir="ml">NeurIPS</option>
-            <option data-month="5" data-lv="B" data-dir="nlp">EMNLP</option>
-          </optgroup>
-          <optgroup label="下半年">
-            <option data-month="8" data-lv="A" data-dir="ml">AAAI</option>
-            <option data-month="9" data-lv="none" data-dir="ml">ICLR</option>
-            <option data-month="11" data-lv="A" data-dir="cv">CVPR</option>
-          </optgroup>
-        </select>
-        <span class="tool-hint">等级依据 CCF 目录第七版，以官方最新发布为准</span>
-      </div>
-
-      <div class="ddl-card" id="ddlResult" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="calendar">
-    <div class="container">
-      <div class="section-head">
-        <h2><span class="sec-num">02</span>全年投稿日历</h2>
-        <p>按投稿月份排列。「投稿窗口」指全文截止的通常月份，摘要注册一般早 1–2 周。可按方向与 CCF 等级筛选。</p>
-      </div>
-
-      <div class="filters">
-        <div class="filter-row">
-          <span class="filter-label">方向</span>
-          <div class="chips" id="ddlDirChips">
-            <button type="button" class="chip is-active" data-dir="all">全部</button>
-            <button type="button" class="chip" data-dir="ml">机器学习</button>
-            <button type="button" class="chip" data-dir="cv">计算机视觉</button>
-            <button type="button" class="chip" data-dir="nlp">自然语言处理</button>
-            <button type="button" class="chip" data-dir="dm">数据挖掘检索</button>
+      <div id="calendarApp">
+        <form id="calendarFilters" class="calendar-filters" role="search">
+          <label class="calendar-query">搜索会议<input name="q" type="search" placeholder="如 KDD、视觉或 ARR"></label>
+          <label>方向<select name="dir"><option value="">全部方向</option><option value="ml">机器学习</option><option value="cv">计算机视觉</option><option value="nlp">自然语言处理</option><option value="dm">数据挖掘检索</option></select></label>
+          <label>CCF 等级<select name="lv"><option value="">全部等级</option><option>A</option><option>B</option><option>C</option></select></label>
+          <label>状态<select name="status"><option value="">即将到来与待确认</option><option value="upcoming">即将到来</option><option value="pending">待确认</option><option value="past">历史记录</option><option value="all">全部记录</option></select></label>
+          <div class="calendar-actions">
+            <label class="saved-toggle"><input type="checkbox" name="saved"> 仅看收藏</label>
+            <button type="reset" class="btn btn-ghost">清除筛选</button>
+            <button type="button" class="btn btn-ghost" data-share data-anchor="calendar">分享筛选链接</button>
           </div>
+        </form>
+        <div class="calendar-view" id="calendarView" role="group" aria-label="日历视图" hidden>
+          <button type="button" class="chip" data-view="month" aria-controls="monthView">月历</button>
+          <button type="button" class="chip" data-view="list" aria-controls="calendarResults">列表</button>
         </div>
-        <div class="filter-row">
-          <span class="filter-label">等级</span>
-          <div class="chips" id="ddlLvChips">
-            <button type="button" class="chip is-active" data-lv="all">全部</button>
-            <button type="button" class="chip" data-lv="A">CCF-A</button>
-            <button type="button" class="chip" data-lv="B">CCF-B</button>
-            <button type="button" class="chip" data-lv="C">CCF-C</button>
-            <button type="button" class="chip" data-lv="none">未列入</button>
+        <p class="filter-count" id="calendarCount" role="status"></p>
+        <div id="calendarResults" class="calendar-results"></div>
+        <section id="monthView" class="month-view" aria-label="投稿月历" hidden>
+          <div class="month-toolbar">
+            <h3 id="monthHeading" aria-live="polite"></h3>
+            <button type="button" class="btn btn-ghost" id="prevMonth">上个月</button>
+            <button type="button" class="btn btn-ghost" id="currentMonth">本月</button>
+            <button type="button" class="btn btn-ghost" id="nextMonth">下个月</button>
           </div>
-        </div>
-        <div class="filter-row filter-row-search">
-          <input type="search" id="ddlSearch" placeholder="搜索会议名或关键词，如 NeurIPS、视觉" aria-label="搜索会议">
-          <span class="filter-count" id="ddlCount"></span>
-        </div>
+          <table class="month-table" aria-labelledby="monthHeading">
+            <thead><tr><th scope="col">周一</th><th scope="col">周二</th><th scope="col">周三</th><th scope="col">周四</th><th scope="col">周五</th><th scope="col">周六</th><th scope="col">周日</th></tr></thead>
+            <tbody id="monthDays"></tbody>
+          </table>
+          <div id="dayAgenda" class="day-agenda"></div>
+          <details class="month-pending" id="monthPending" hidden>
+            <summary id="monthPendingTitle">待确认的会议</summary>
+            <ul id="monthPendingList"></ul>
+          </details>
+        </section>
+        <p class="source-note">日期以各条记录所附征稿页为准。日历文件记录导出时的日期，请在投稿前复查。</p>
       </div>
-
-      <div class="table-wrap">
-        <table class="rank" id="ddlTable">
-          <thead>
-            <tr><th>投稿窗口</th><th>会议</th><th>方向</th><th>等级</th><th>通常召开</th><th>说明</th></tr>
-          </thead>
-          <tbody>
-            <tr data-dir="nlp" data-lv="A"><td>1 月上旬</td><td><strong>ACL</strong></td><td>自然语言处理</td><td><span class="lv lv-a">A</span></td><td>同年 7 月</td><td>NLP 主会场，此后 EMNLP 是下一个窗口</td></tr>
-            <tr data-dir="ml" data-lv="A"><td>1 月中下旬</td><td><strong>IJCAI</strong></td><td>AI 综合</td><td><span class="lv lv-a">A</span></td><td>同年 8 月</td><td>与 AAAI 并列的两大综合会议</td></tr>
-            <tr data-dir="ml" data-lv="A"><td>1 月下旬</td><td><strong>ICML</strong></td><td>机器学习</td><td><span class="lv lv-a">A</span></td><td>同年 7 月</td><td>机器学习旗舰会议，投稿量大</td></tr>
-            <tr data-dir="ml" data-lv="C"><td>1 月底</td><td><strong>AISTATS</strong></td><td>统计机器学习</td><td><span class="lv lv-c">C</span></td><td>同年 5 月</td><td>偏统计与贝叶斯方法</td></tr>
-            <tr data-dir="dm" data-lv="A"><td>2 月上旬</td><td><strong>KDD</strong></td><td>数据挖掘</td><td><span class="lv lv-a">A</span></td><td>同年 8 月</td><td>分多个 track，不同轮次时间不一</td></tr>
-            <tr data-dir="ml" data-lv="B"><td>2 月上旬</td><td><strong>COLT</strong></td><td>学习理论</td><td><span class="lv lv-b">B</span></td><td>同年 7 月</td><td>偏数学证明与泛化界</td></tr>
-            <tr data-dir="cv" data-lv="B"><td>2 月底–3 月初</td><td><strong>ECCV</strong></td><td>计算机视觉</td><td><span class="lv lv-b">B</span></td><td>同年 9–10 月</td><td>偶数年举办，与 ICCV 隔年交替</td></tr>
-            <tr data-dir="cv" data-lv="A"><td>3 月</td><td><strong>ICCV</strong></td><td>计算机视觉</td><td><span class="lv lv-a">A</span></td><td>同年 10 月</td><td>奇数年举办，录取标准严格</td></tr>
-            <tr data-dir="ml" data-lv="A"><td>5 月中下旬</td><td><strong>NeurIPS</strong></td><td>机器学习</td><td><span class="lv lv-a">A</span></td><td>同年 12 月</td><td>投稿规模常年居前，需预留 rebuttal 时间</td></tr>
-            <tr data-dir="nlp" data-lv="B"><td>5 月下旬</td><td><strong>EMNLP</strong></td><td>自然语言处理</td><td><span class="lv lv-b">B</span></td><td>同年 10–11 月</td><td>ACL 之外的主要出口</td></tr>
-            <tr data-dir="ml" data-lv="A"><td>7 月底–8 月初</td><td><strong>AAAI</strong></td><td>AI 综合</td><td><span class="lv lv-a">A</span></td><td>次年 2 月</td><td>收稿范围最广，适合跨学科工作</td></tr>
-            <tr data-dir="ml" data-lv="none"><td>9 月下旬</td><td><strong>ICLR</strong></td><td>深度学习</td><td><span class="lv lv-none">未列入</span></td><td>次年 4–5 月</td><td>OpenReview 公开评审，需注意披露要求</td></tr>
-            <tr data-dir="cv" data-lv="A"><td>11 月中旬</td><td><strong>CVPR</strong></td><td>计算机视觉</td><td><span class="lv lv-a">A</span></td><td>次年 6 月</td><td>视觉方向投稿量最大的顶级会议</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="empty-state" id="ddlEmpty" hidden>没有符合条件的会议，试试放宽筛选条件。</div>
-
-      <div class="callout callout-info">
-        <strong>关于隔年交替：</strong>ECCV 与 ICCV 在视觉方向上轮流成为年度主场，
-        选哪一个取决于你的实验周期，而不是两者等级高低——注意 ECCV 在 CCF 目录中为 B 类但水平很高。
-      </div>
+      <noscript><p>启用 JavaScript 可查看投稿日历。也可直接访问 <a href="https://2027.aclweb.org/calls/main/">ACL 征稿页</a>、<a href="https://icml.cc/Conferences/2027/Dates">ICML 日程</a>和 <a href="https://kdd2027.kdd.org/research-track-call-for-papers/">KDD 征稿页</a>。</p></noscript>
     </div>
   </section>
 
@@ -167,7 +98,7 @@
     <div class="container">
       <div class="section-head">
         <h2><span class="sec-num">03</span>AoE 与时区换算</h2>
-        <p>几乎所有国际会议都使用 AoE，理解它比记住每个会议的日期更重要。</p>
+        <p>会议可能使用 AoE、UTC 或当地时区。换算前先确认征稿页标注的时区。</p>
       </div>
 
       <div class="grid grid-2">
@@ -177,7 +108,7 @@
         </article>
         <article class="card">
           <h3>换算方法</h3>
-          <p>把 AoE 的截止时刻<strong>加上约 20 小时</strong>即为北京时间。例如截止为 9 月 24 日 23:59 AoE，对应北京时间 9 月 25 日 19:59。</p>
+          <p>把 AoE 的截止时刻<strong>加上20 小时</strong>即为北京时间。例如截止为 9 月 24 日 23:59 AoE，对应北京时间 9 月 25 日 19:59。</p>
         </article>
         <article class="card">
           <h3>夏令时的影响</h3>
@@ -251,7 +182,7 @@
         </div>
         <div class="pitfall">
           <h3>把 AoE 当成北京时间</h3>
-          <p>两地相差约 20 小时。若按北京时间的同一天理解，可能提前一天错过；反之则可能错觉还有时间。</p>
+          <p>两地相差20 小时。若按北京时间的同一天理解，可能提前一天错过；反之则可能错觉还有时间。</p>
         </div>
         <div class="pitfall">
           <h3>临截止才开始上传</h3>
@@ -316,7 +247,7 @@
         </a>
         <a class="card" href="index.html#confs">
           <h3>会议分级速查</h3>
-          <p>49 个会议的方向与 CCF 等级。</p>
+          <p>52 个会议的方向与 CCF 等级。</p>
           <span class="card-link">前往 →</span>
         </a>
       </div>
@@ -330,7 +261,7 @@
     <div class="footer-brand">
       <a class="logo" href="index.html">
         <img src="assets/img/favicon.svg" alt="" width="24" height="24">
-        <span>AI 学术文献指南</span>
+        <span>AI 论文与投稿指南</span>
       </a>
       <p>系统整理人工智能领域的学术评价体系、期刊与会议分级，以及文献检索与阅读方法，数据以官方发布为准。</p>
     </div>
@@ -360,6 +291,8 @@
   </div>
 </footer>
 
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/deadline-data.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

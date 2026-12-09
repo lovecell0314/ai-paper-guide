@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 学术文献与投稿指南 · 期刊会议分级速查</title>
+<title>AI 论文与投稿指南｜会议分级、截稿日历与写作指南</title>
 <meta name="description" content="面向人工智能领域研究者的文献与投稿工具站：厘清 CCF 分级、中科院分区、JCR 分区与影响因子的区别，汇总 AI 方向顶级期刊与重要学术会议，并提供检索工具与论文阅读方法。">
 <meta name="keywords" content="CCF分级,中科院分区,JCR分区,影响因子,人工智能顶会,人工智能顶刊,学术投稿,文献检索,论文阅读">
 <meta name="author" content="赖七 · 佛山大学 软件工程">
@@ -12,14 +12,15 @@
 </head>
 <body>
 
+<a class="skip-link" href="#top">跳到正文</a>
 <header class="header" id="header">
   <div class="container header-inner">
     <a class="logo" href="#top">
       <img src="assets/img/favicon.svg" alt="" width="28" height="28">
-      <span>AI 文献与论文指南</span>
+      <span>AI 论文与投稿指南</span>
     </a>
 
-    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-controls="nav" aria-label="打开菜单" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
 
@@ -33,6 +34,7 @@
       <a href="ethics.html">规范</a>
       <a href="glossary.html">术语</a>
       <a href="deadline.html">时间线</a>
+      <button type="button" class="nav-search" data-open-search hidden>站内查找 <kbd>Ctrl K</kbd></button>
     </nav>
   </div>
 </header>
@@ -42,39 +44,50 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
-        <span class="badge">依据 CCF 目录第七版（2026.03）整理</span>
-        <h1>AI 学术文献<br>与投稿指南</h1>
-        <p class="lead">
-          系统梳理人工智能领域的学术评价体系、期刊与会议分级，汇编文献检索工具、研究工作流与论文阅读方法，
-          为选题调研、选刊投稿与成果认定提供参考。
-        </p>
+        <a class="badge" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml">CCF 第七版 · 2026 年 4 月勘误</a>
+        <h1>AI 论文与投稿指南</h1>
+        <p class="lead">面向人工智能研究者的文献检索、会议期刊查询与投稿排期指南。</p>
         <div class="hero-actions">
-          <a class="btn" href="#ranking">了解评价体系</a>
-          <a class="btn btn-ghost" href="#confs">检索会议分级</a>
+          <a class="btn" href="deadline.html#calendar">查看投稿日历</a>
+          <a class="btn btn-ghost" href="#guides">浏览研究指南</a>
         </div>
-        <ul class="hero-meta">
-          <li>49 个会议 · 10 个方向</li>
-          <li>4 本 CCF-A 类期刊</li>
+      </div>
+      <div class="quick-panel">
+        <h2>查会议、期刊与指南</h2>
+        <form id="heroSearch" role="search" class="quick-search">
+          <label class="sr-only" for="heroQuery">搜索本站</label>
+          <input id="heroQuery" type="search" placeholder="试试 ICLR、TPAMI 或返修" autocomplete="off">
+          <button class="btn" type="submit">查找</button>
+        </form>
+        <ul class="quick-links" aria-label="快捷入口">
+          <li><a href="#confs">会议分级 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#journals">期刊速查 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="submit.html#checklist">投稿前清单 <span aria-hidden="true">↗</span></a></li>
         </ul>
+        <noscript><p>启用 JavaScript 可使用站内搜索。</p></noscript>
       </div>
+    </div>
+  </section>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="card-mock">
-          <div class="mock-bar"><i></i><i></i><i></i></div>
-          <div class="mock-body">
-            <div class="mock-line w70"></div>
-            <div class="mock-line w45"></div>
-            <div class="mock-chart">
-              <span style="--h:44%"></span>
-              <span style="--h:72%"></span>
-              <span style="--h:58%"></span>
-              <span style="--h:90%"></span>
-              <span style="--h:66%"></span>
-              <span style="--h:96%"></span>
-            </div>
-          </div>
+  <section class="section section-alt upcoming" id="upcoming" hidden>
+    <div class="container">
+      <div class="upcoming-head">
+        <div>
+          <h2>未来 30 天的截稿</h2>
+          <p>已核实的投稿节点 · 北京时间</p>
         </div>
+        <label for="upcomingDirection">研究方向</label>
+        <select id="upcomingDirection">
+          <option value="">全部方向</option>
+          <option value="ml">机器学习</option>
+          <option value="cv">计算机视觉</option>
+          <option value="nlp">自然语言处理</option>
+          <option value="dm">数据挖掘检索</option>
+        </select>
       </div>
+      <p class="sr-only" id="upcomingCount" role="status"></p>
+      <ul class="upcoming-list" id="upcomingResults"></ul>
+      <a class="btn btn-ghost" id="upcomingCalendar" href="deadline.html#calendar">查看完整投稿日历</a>
     </div>
   </section>
 
@@ -82,7 +95,7 @@
     <div class="container">
       <div class="section-head">
         <h2><span class="sec-num">01</span>学术评价体系概览</h2>
-        <p>CCF 推荐目录、中科院分区、JCR 分区与影响因子是四套相互独立的评价口径，其评价对象、发布机构与适用场景各不相同。</p>
+        <p>CCF 推荐目录用于查会议与期刊类别。期刊分区和影响因子用于了解期刊在对应学科和年份中的引文表现。</p>
       </div>
 
       <div class="grid grid-2">
@@ -90,26 +103,26 @@
           <div class="card-icon">CCF</div>
           <h3>CCF 推荐国际学术会议和期刊目录</h3>
           <p>
-            中国计算机学会（CCF）发布，把计算机领域的会议和期刊分为 A / B / C 三类。
-            约三年更新一次，<strong>第七版于 2026 年 3 月发布</strong>（较上版新增期刊 14 个、升级 6 个）。
-            是国内计算机学科投稿、毕业要求、成果认定最常用的依据。
+            中国计算机学会（CCF）发布，把推荐的计算机领域会议和期刊分为 A / B / C 三类。
+            <strong>第七版于 2026 年 3 月正式发布，4 月勘误。</strong>会议部分的范围是正式发表的长文，成果认定还需查所在单位文件。
           </p>
         </article>
         <article class="card">
           <div class="card-icon">分区</div>
           <h3>中科院文献情报中心期刊分区表</h3>
           <p>
-            简称「中科院分区」。按影响因子把 SCI 期刊划分为 1–4 区：1 区为前 5%，2 区 5%–20%，
-            3 区 20%–50%，4 区为后 50%。另有「大类 / 小类」与「TOP 期刊」标识，
-            并分为基础版与升级版，认定时要看清楚用哪一套。
+            简称「中科院分区」。历史分区表提供大类、小类和 TOP 期刊等信息。
+            文献情报中心自 2026 年起停止更新与发布分区表。需要查分区时，请按所在单位要求选择历史版本。
+            <a class="table-action" href="https://www.las.cas.cn/news/tzgg/202603/t20260327_8178738.html">查看官方声明</a>
           </p>
         </article>
         <article class="card">
           <div class="card-icon">JCR</div>
           <h3>JCR 分区（Q1–Q4）</h3>
           <p>
-            科睿唯安（Clarivate）发布。把同一学科内的期刊按影响因子从高到低<strong>平均分成四等份</strong>，
-            各占 25%，即 Q1 到 Q4。与中科院分区的区别在于：JCR 是等分，中科院是金字塔型分布。
+            科睿唯安（Clarivate）按期刊在学科类别中的 JIF 排名给出 Q1–Q4。
+            期刊可归入多个类别，同一本期刊可能有多个分区。引用时注明数据年、类别和分区。
+            <a class="table-action" href="https://supportcenter.clarivate.com/s/article/Journal-Citation-Reports-Quartile-rankings-and-other-metrics?language=en_US">查看 JCR 计算说明</a>
           </p>
         </article>
         <article class="card">
@@ -124,9 +137,7 @@
       </div>
 
       <div class="callout callout-info">
-        <strong>一句话区分：</strong>CCF 分级是「计算机学会对会议和期刊的推荐目录」，
-        中科院分区和 JCR 分区是「基于影响因子对期刊的排名」，两者评价逻辑完全不同，
-        不存在换算关系。同一本期刊完全可能出现「CCF-A + 中科院 4 区」的情况。
+        记录投稿候选时，可以分别记下 CCF 目录版本、JCR 数据年与学科类别，以及单位要求采用的历史分区表版本。
       </div>
     </div>
   </section>
@@ -135,59 +146,18 @@
     <div class="container">
       <div class="section-head">
         <h2><span class="sec-num">02</span>人工智能领域 CCF-A 类期刊</h2>
-        <p>依据 CCF 目录第七版，人工智能领域 A 类期刊共 4 本。影响因子与分区逐年浮动，下表为近期公开数据，投稿前请复核官方最新值。</p>
+        <p>CCF 第七版人工智能分类列出以下 4 本 A 类期刊。影响因子只显示能从所列来源确认年份的数值，分区可按期刊全名在相应数据库查询。</p>
       </div>
 
       <div class="table-wrap">
-        <table class="rank">
-          <thead>
-            <tr>
-              <th>期刊</th><th>全称</th><th>CCF</th><th>中科院</th><th>影响因子</th><th>特点与适合方向</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>TPAMI</strong></td>
-              <td>IEEE Trans. on Pattern Analysis and Machine Intelligence</td>
-              <td><span class="lv lv-a">A</span></td>
-              <td>1 区 TOP</td>
-              <td>约 20</td>
-              <td>模式识别与 CV 公认第一顶刊，要求理论创新 + 实验完备，录用率约 10%–15%，审稿 8–10 个月</td>
-            </tr>
-            <tr>
-              <td><strong>IJCV</strong></td>
-              <td>International Journal of Computer Vision</td>
-              <td><span class="lv lv-a">A</span></td>
-              <td>2 区</td>
-              <td>约 10–11</td>
-              <td>视觉方向传统强刊，看重理论深度与普适性，3D 视觉、几何视觉、视频分析方向居多</td>
-            </tr>
-            <tr>
-              <td><strong>AI</strong></td>
-              <td>Artificial Intelligence</td>
-              <td><span class="lv lv-a">A</span></td>
-              <td>2 区</td>
-              <td>约 5</td>
-              <td>历史最久的 AI 综合期刊，偏知识表示、逻辑推理、智能规划、多智能体，重方法学贡献</td>
-            </tr>
-            <tr>
-              <td><strong>JMLR</strong></td>
-              <td>Journal of Machine Learning Research</td>
-              <td><span class="lv lv-a">A</span></td>
-              <td>4 区</td>
-              <td>约 4</td>
-              <td>机器学习理论标杆，开源免费无版面费。<strong>影响因子低但学术地位极高</strong>，纯工程应用不建议投</td>
-            </tr>
-          </tbody>
+        <table class="rank" id="journalTable">
+          <thead><tr><th scope="col">期刊</th><th scope="col">全称</th><th scope="col">CCF</th><th scope="col">JIF（数据年）</th><th scope="col">研究方向</th></tr></thead>
+          <tbody></tbody>
         </table>
       </div>
 
-      <div class="callout callout-warn">
-        <strong>注意：</strong>TNNLS、TKDE、TMM 等常被误认为 AI 方向 A 类。
-        TNNLS 在上一版目录中为人工智能 B 类，TKDE 属数据库 / 数据挖掘方向，
-        TMM 属图形学与多媒体方向（第七版确认为 A 类）。<strong>分级以你所在单位认定的目录完整版为准</strong>，
-        别照抄网上的二手表格。
-      </div>
+      <p class="source-note"><a href="https://www.ccf.org.cn/Academic_Evaluation/AI/">CCF 人工智能分类</a> · <a href="https://jcr.clarivate.com/">JCR 分区与影响因子</a> · <a href="https://www.fenqubiao.com/">期刊分区表</a></p>
+      <noscript><p>四本期刊为 TPAMI、IJCV、Artificial Intelligence 和 JMLR。</p></noscript>
     </div>
   </section>
 
@@ -195,8 +165,9 @@
     <div class="container">
       <div class="section-head">
         <h2><span class="sec-num">03</span>人工智能及相关领域重要学术会议</h2>
-        <p>共收录 49 个会议，覆盖 10 个研究方向。可按方向与 CCF 等级筛选，并查看对应方向的投稿建议。</p>
+        <p>共收录 52 个会议，覆盖 10 个研究方向。按方向、CCF 等级或关键词筛选，勾选 2–3 个会议可并排对比。</p>
       </div>
+      <noscript><p>启用 JavaScript 可筛选会议，也可直接查阅<a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml">CCF 正式目录</a>。</p></noscript>
 
       <div class="filters">
         <div class="filter-row">
@@ -229,84 +200,34 @@
 
         <div class="filter-row filter-row-search">
           <input type="search" id="confSearch" placeholder="搜索会议名或关键词，如 CVPR、语音、推荐" aria-label="搜索会议">
-          <span class="filter-count" id="confCount"></span>
+          <span class="filter-count" id="confCount" role="status"></span>
         </div>
       </div>
 
       <div class="dir-tip" id="dirTip" hidden></div>
 
-      <div class="table-wrap">
-        <table class="rank" id="confTable">
+      <div class="compare-bar" id="compareBar" hidden>
+        <span id="compareCount" role="status"></span>
+        <ul class="compare-picks" id="comparePicks" aria-label="已选会议"></ul>
+        <button type="button" class="btn" id="compareOpen" disabled>比较会议</button>
+      </div>
+      <div class="table-wrap meeting-table-wrap">
+        <table class="rank" id="confTable" role="table" aria-label="会议等级目录">
           <thead>
             <tr>
               <th>会议</th><th>所属方向</th><th>CCF</th><th>备注</th>
             </tr>
           </thead>
-          <tbody>
-            <tr data-dir="ml" data-lv="A"><td><strong>NeurIPS</strong></td><td>机器学习</td><td><span class="lv lv-a">A</span></td><td>与 ICML、ICLR 并称机器学习三大顶会，通常年末举办</td></tr>
-            <tr data-dir="ml" data-lv="A"><td><strong>ICML</strong></td><td>机器学习</td><td><span class="lv lv-a">A</span></td><td>机器学习理论与方法的旗舰会议</td></tr>
-            <tr data-dir="ml" data-lv="none"><td><strong>ICLR</strong></td><td>深度学习</td><td><span class="lv lv-none">未列入</span></td><td><strong>反直觉点：</strong>CCF 目录中未收录，但影响力与 NeurIPS、ICML 并列</td></tr>
-            <tr data-dir="ml" data-lv="A"><td><strong>AAAI</strong></td><td>AI 综合</td><td><span class="lv lv-a">A</span></td><td>覆盖面最广的 AI 综合会议，通常年初举办</td></tr>
-            <tr data-dir="ml" data-lv="A"><td><strong>IJCAI</strong></td><td>AI 综合</td><td><span class="lv lv-a">A</span></td><td>与 AAAI 并列的两大综合会议，年中举办</td></tr>
-            <tr data-dir="ml" data-lv="B"><td><strong>UAI</strong></td><td>不确定性 AI</td><td><span class="lv lv-b">B</span></td><td>概率图模型与不确定性推理</td></tr>
-            <tr data-dir="ml" data-lv="B"><td><strong>COLT</strong></td><td>学习理论</td><td><span class="lv lv-b">B</span></td><td>计算学习理论，偏数学证明与泛化界</td></tr>
-            <tr data-dir="ml" data-lv="B"><td><strong>ECAI</strong></td><td>AI 综合</td><td><span class="lv lv-b">B</span></td><td>欧洲人工智能会议，两年一届</td></tr>
-            <tr data-dir="ml" data-lv="C"><td><strong>AISTATS</strong></td><td>统计机器学习</td><td><span class="lv lv-c">C</span></td><td>统计与贝叶斯方法，与 UAI 社区重叠较多</td></tr>
-
-            <tr data-dir="cv" data-lv="A"><td><strong>CVPR</strong></td><td>计算机视觉</td><td><span class="lv lv-a">A</span></td><td>CV 方向投稿量最大的顶会，每年举办</td></tr>
-            <tr data-dir="cv" data-lv="A"><td><strong>ICCV</strong></td><td>计算机视觉</td><td><span class="lv lv-a">A</span></td><td>奇数年举办，录取标准严格</td></tr>
-            <tr data-dir="cv" data-lv="B"><td><strong>ECCV</strong></td><td>计算机视觉</td><td><span class="lv lv-b">B</span></td><td><strong>反直觉点：</strong>水平很高但 CCF 列为 B 类，偶数年举办</td></tr>
-            <tr data-dir="cv" data-lv="C"><td><strong>ACCV</strong></td><td>计算机视觉</td><td><span class="lv lv-c">C</span></td><td>亚洲计算机视觉会议，两年一届</td></tr>
-            <tr data-dir="cv" data-lv="C"><td><strong>BMVC</strong></td><td>计算机视觉</td><td><span class="lv lv-c">C</span></td><td>英国机器视觉会议，常作为顶会前的练兵场</td></tr>
-            <tr data-dir="cv" data-lv="C"><td><strong>ICPR</strong></td><td>模式识别</td><td><span class="lv lv-c">C</span></td><td>国际模式识别会议，两年一届</td></tr>
-            <tr data-dir="cv" data-lv="none"><td><strong>WACV</strong></td><td>计算机视觉</td><td><span class="lv lv-none">未列入</span></td><td>IEEE 冬季计算机视觉应用会议，年初举办</td></tr>
-
-            <tr data-dir="nlp" data-lv="A"><td><strong>ACL</strong></td><td>自然语言处理</td><td><span class="lv lv-a">A</span></td><td>NLP 方向最高级别会议，年中举办</td></tr>
-            <tr data-dir="nlp" data-lv="B"><td><strong>EMNLP</strong></td><td>自然语言处理</td><td><span class="lv lv-b">B</span></td><td><strong>反直觉点：</strong>影响力接近 ACL，但 CCF 列为 B 类，年末举办</td></tr>
-            <tr data-dir="nlp" data-lv="B"><td><strong>NAACL</strong></td><td>自然语言处理</td><td><span class="lv lv-b">B</span></td><td>北美计算语言学会分会</td></tr>
-            <tr data-dir="nlp" data-lv="B"><td><strong>COLING</strong></td><td>自然语言处理</td><td><span class="lv lv-b">B</span></td><td>国际计算语言学会议，两年一届</td></tr>
-            <tr data-dir="nlp" data-lv="C"><td><strong>CoNLL</strong></td><td>计算语言学</td><td><span class="lv lv-c">C</span></td><td>与 ACL 同期举办的共享任务为主</td></tr>
-            <tr data-dir="nlp" data-lv="C"><td><strong>NLPCC</strong></td><td>中文信息处理</td><td><span class="lv lv-c">C</span></td><td>CCF 中文计算会议，中文任务与国内场景友好</td></tr>
-
-            <tr data-dir="dm" data-lv="A"><td><strong>KDD</strong></td><td>数据挖掘</td><td><span class="lv lv-a">A</span></td><td>全称 SIGKDD，数据挖掘方向最高级别会议</td></tr>
-            <tr data-dir="dm" data-lv="A"><td><strong>SIGIR</strong></td><td>信息检索</td><td><span class="lv lv-a">A</span></td><td>检索与推荐系统方向重要会议</td></tr>
-            <tr data-dir="dm" data-lv="A"><td><strong>WWW</strong></td><td>万维网与挖掘</td><td><span class="lv lv-a">A</span></td><td>Web 搜索、推荐与网络数据挖掘</td></tr>
-            <tr data-dir="dm" data-lv="A"><td><strong>SIGMOD</strong></td><td>数据库</td><td><span class="lv lv-a">A</span></td><td>数据库方向顶会，数据管理类工作首选</td></tr>
-            <tr data-dir="dm" data-lv="A"><td><strong>VLDB</strong></td><td>数据库</td><td><span class="lv lv-a">A</span></td><td>超大规模数据库会议</td></tr>
-            <tr data-dir="dm" data-lv="A"><td><strong>ICDE</strong></td><td>数据工程</td><td><span class="lv lv-a">A</span></td><td>IEEE 数据工程国际会议</td></tr>
-            <tr data-dir="dm" data-lv="B"><td><strong>CIKM</strong></td><td>信息与知识管理</td><td><span class="lv lv-b">B</span></td><td>审稿周期相对友好，适合时间紧张时投稿</td></tr>
-            <tr data-dir="dm" data-lv="B"><td><strong>ICDM</strong></td><td>数据挖掘</td><td><span class="lv lv-b">B</span></td><td>IEEE 数据挖掘国际会议，年末举办</td></tr>
-            <tr data-dir="dm" data-lv="none"><td><strong>RecSys</strong></td><td>推荐系统</td><td><span class="lv lv-none">未列入</span></td><td>推荐系统专门会议，工业界参与度高</td></tr>
-
-            <tr data-dir="robot" data-lv="B"><td><strong>ICRA</strong></td><td>机器人</td><td><span class="lv lv-b">B</span></td><td>机器人方向规模最大的会议，每年举办</td></tr>
-            <tr data-dir="robot" data-lv="C"><td><strong>IROS</strong></td><td>机器人</td><td><span class="lv lv-c">C</span></td><td>智能机器人与系统会议，不同版本的认定存在差异，以本单位文件为准</td></tr>
-            <tr data-dir="robot" data-lv="none"><td><strong>CoRL</strong></td><td>机器人学习</td><td><span class="lv lv-none">未列入</span></td><td>机器人学习新兴顶会，与 NeurIPS 社区高度重叠</td></tr>
-
-            <tr data-dir="speech" data-lv="B"><td><strong>ICASSP</strong></td><td>语音与信号处理</td><td><span class="lv lv-b">B</span></td><td>信号处理领域规模最大的会议，覆盖音频、图像与多维信号</td></tr>
-            <tr data-dir="speech" data-lv="none"><td><strong>Interspeech</strong></td><td>语音</td><td><span class="lv lv-none">未列入</span></td><td>语音方向另一主场，与 ICASSP 并列为语音两大会议</td></tr>
-            <tr data-dir="speech" data-lv="none"><td><strong>ASRU</strong></td><td>语音</td><td><span class="lv lv-none">未列入</span></td><td>IEEE 口语与语言技术研讨会，两年一届</td></tr>
-
-            <tr data-dir="sec" data-lv="A"><td><strong>S&amp;P</strong></td><td>网络与信息安全</td><td><span class="lv lv-a">A</span></td><td>俗称 Oakland，安全方向公认第一会议</td></tr>
-            <tr data-dir="sec" data-lv="A"><td><strong>USENIX Security</strong></td><td>网络与信息安全</td><td><span class="lv lv-a">A</span></td><td>安全四大顶会之一，系统安全方向影响力大</td></tr>
-            <tr data-dir="sec" data-lv="A"><td><strong>CCS</strong></td><td>网络与信息安全</td><td><span class="lv lv-a">A</span></td><td>ACM 计算机与通信安全会议</td></tr>
-            <tr data-dir="sec" data-lv="A"><td><strong>NDSS</strong></td><td>网络与信息安全</td><td><span class="lv lv-a">A</span></td><td>网络与分布式系统安全研讨会</td></tr>
-            <tr data-dir="sec" data-lv="A"><td><strong>EUROCRYPT</strong></td><td>密码学</td><td><span class="lv lv-a">A</span></td><td>密码学理论顶会，与 CRYPTO 并列</td></tr>
-
-            <tr data-dir="mm" data-lv="A"><td><strong>ACM MM</strong></td><td>多媒体</td><td><span class="lv lv-a">A</span></td><td>多媒体与多模态旗舰会议，等级以目录版本为准</td></tr>
-            <tr data-dir="mm" data-lv="A"><td><strong>SIGGRAPH</strong></td><td>计算机图形学</td><td><span class="lv lv-a">A</span></td><td>图形学方向最高级别会议</td></tr>
-            <tr data-dir="mm" data-lv="B"><td><strong>ICME</strong></td><td>多媒体</td><td><span class="lv lv-b">B</span></td><td>IEEE 多媒体与博览会议，每年举办</td></tr>
-
-            <tr data-dir="hci" data-lv="A"><td><strong>CHI</strong></td><td>人机交互</td><td><span class="lv lv-a">A</span></td><td>人机交互方向最高级别会议</td></tr>
-            <tr data-dir="hci" data-lv="A"><td><strong>UIST</strong></td><td>人机交互</td><td><span class="lv lv-a">A</span></td><td>用户界面软件与技术，规模小但含金量高</td></tr>
-            <tr data-dir="hci" data-lv="A"><td><strong>UbiComp</strong></td><td>普适计算</td><td><span class="lv lv-a">A</span></td><td>普适计算与可穿戴计算</td></tr>
-
-            <tr data-dir="se" data-lv="A"><td><strong>ICSE</strong></td><td>软件工程</td><td><span class="lv lv-a">A</span></td><td>软件工程方向公认最高级别会议</td></tr>
-            <tr data-dir="se" data-lv="A"><td><strong>FSE</strong></td><td>软件工程</td><td><span class="lv lv-a">A</span></td><td>软件工程基础会议，与 ESEC 合并举办</td></tr>
-            <tr data-dir="se" data-lv="A"><td><strong>ASE</strong></td><td>软件工程</td><td><span class="lv lv-a">A</span></td><td>自动化软件工程，对 AI4SE 方向友好</td></tr>
-            <tr data-dir="se" data-lv="A"><td><strong>ISSTA</strong></td><td>软件工程</td><td><span class="lv lv-a">A</span></td><td>软件测试与分析</td></tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
+      <dialog class="compare-dialog" id="compareDialog" aria-labelledby="compareTitle">
+        <div class="dialog-head">
+          <h2 id="compareTitle">会议对比</h2>
+          <form method="dialog"><button type="submit" class="btn btn-ghost" autofocus>关闭</button></form>
+        </div>
+        <div id="compareResults" class="compare-results" tabindex="0" role="region" aria-label="可横向滚动的会议对比"></div>
+      </dialog>
 
       <div class="empty-state" id="confEmpty" hidden>没有匹配的会议，试试放宽筛选条件或清空搜索词。</div>
 
@@ -399,12 +320,12 @@
 
       <div class="grid grid-2">
         <div class="pitfall">
-          <h3>以为 ICLR 是 CCF-A</h3>
-          <p>CCF 目录中并未收录 ICLR。但它在深度学习领域的实际声誉与 NeurIPS、ICML 并列，投稿量常年位居前列。目录等级与实际声誉不一致时，以本单位认定文件为准。</p>
+          <h3>沿用旧版会议等级</h3>
+          <p>CCF 第七版新收录 ICLR 为 A 类，IJCAI 调整为 B 类。成果认定时还需核对所在单位采用的目录版本与生效日期。</p>
         </div>
         <div class="pitfall">
           <h3>用影响因子评价单篇论文</h3>
-          <p>影响因子是期刊层面的统计指标，受学科体量、综述占比与自引影响很大。JMLR 影响因子仅约 4，却是机器学习理论的顶级阵地。</p>
+          <p>影响因子是期刊层面的统计指标，受学科体量、综述占比与自引影响很大。判断单篇论文时，可以检查研究问题、实验设计、数据和结论的证据。</p>
         </div>
         <div class="pitfall">
           <h3>把 CCF 分级当成论文分级</h3>
@@ -416,7 +337,7 @@
         </div>
         <div class="pitfall">
           <h3>只看二手分级表格</h3>
-          <p>网上流传的分级表多为旧版且常含错误。CCF 目录约三年更新一次（第七版为 2026 年 3 月），投稿前务必查官方最新完整版。</p>
+          <p>网上流传的分级表多为旧版且常含错误。第七版于 2026 年 3 月 31 日正式发布，同年 4 月 9 日勘误。投稿前可查阅 CCF 正式目录。</p>
         </div>
         <div class="pitfall">
           <h3>踩中预警期刊与掠夺性会议</h3>
@@ -461,7 +382,7 @@
         </a>
         <a class="card" href="deadline.html">
           <h3>截稿时间线</h3>
-          <p>主要会议的投稿月份、周期估算、AoE 时区换算与排期建议。</p>
+          <p>查询官方投稿日程、换算北京时间、收藏会议并导出日历。</p>
           <span class="card-link">前往 →</span>
         </a>
       </div>
@@ -472,10 +393,10 @@
     <div class="container">
       <div class="cta">
         <h2><span class="sec-num">08</span>数据来源说明与联系方式</h2>
-        <p>本站内容整理自公开发布的学术目录、期刊分区数据与研究工具类资源。分级与分区以中国计算机学会、中科院文献情报中心及各单位公布的最新认定文件为准，如发现数据更新或错漏，欢迎通过邮件指正。</p>
+        <p>会议等级核对自 CCF 第七版正式目录（2026 年 4 月勘误）。投稿日期来自各届官方征稿页。成果认定请查所在单位采用的目录版本，发现错漏可邮件反馈。</p>
         <div class="cta-actions">
           <a class="btn" href="mailto:2112671075@stu.fosu.edu.cn">邮件联系</a>
-          <a class="btn btn-ghost" href="#top">返回顶部</a>
+          <a class="btn btn-ghost" href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml">查看 CCF 正式目录</a>
         </div>
         <p class="cta-tip">赖七 · 佛山大学 软件工程 · 2112671075@stu.fosu.edu.cn</p>
       </div>
@@ -489,7 +410,7 @@
     <div class="footer-brand">
       <a class="logo" href="#top">
         <img src="assets/img/favicon.svg" alt="" width="24" height="24">
-        <span>AI 学术文献指南</span>
+        <span>AI 论文与投稿指南</span>
       </a>
       <p>系统整理人工智能领域的学术评价体系、期刊与会议分级，以及文献检索与阅读方法，数据以官方发布为准。</p>
     </div>
@@ -526,6 +447,8 @@
   </div>
 </footer>
 
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/deadline-data.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
